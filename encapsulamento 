@@ -1,0 +1,87 @@
+O que é encapsulamento? 
+
+Encapsulamento é um conceito da Programação Orientada a Objetos (POO) que consiste em proteger os dados de uma classe, controlando como eles podem ser acessados e modificados. 
+
+Exemplo: imagine uma conta bancária. O saldo não deve ser alterado livremente por qualquer parte do programa. 
+
+Exemplo: imagine uma conta bancária. O saldo não deve ser alterado livremente por qualquer parte do programa. 
+
+Class Conta: 
+
+    Def __init__(self, saldo): 
+
+        Self.__saldo = saldo 
+
+Def consultar_saldo(self): 
+
+        Return self.__saldo 
+
+O __saldo representa um atributo privado, indicando que seu acesso deve ser controlado. 
+
+ 
+
+Para que serve o encapsulamento? 
+
+Ele serve para: 
+
+Proteger informações. 
+
+Evitar alterações indevidas. 
+
+Organizar o código. 
+
+Controlar o acesso aos atributos. 
+
+ 
+
+Exemplo do cotidiano: uma senha de celular. Você não consegue simplesmente visualizar ou modificar determinadas informações sem passar por um mecanismo de segurança. 
+
+ 
+
+O que é polimorfismo? 
+
+Polimorfismo significa “muitas formas”. 
+
+Na programação, permite que diferentes classes tenham métodos com o mesmo nome, mas que realizam ações diferentes. 
+
+Exemplo em Python: 
+
+Class Cachorro: 
+
+    Def emitir_som(self): 
+
+        Print(“Au au!”) 
+
+ 
+
+Class Gato: 
+
+    Def emitir_som(self): 
+
+        Print(“Miau!”) 
+
+ 
+
+C1 = Cachorro() 
+
+G1 = Gato() 
+
+ 
+
+C1.emitir_som() 
+
+G1.emitir_som() 
+
+ 
+
+Resultado: 
+
+Au au! 
+
+Miau! 
+
+Observe que os dois objetos utilizam o método emitir_som(), mas apresentam resultados diferentes. 
+
+Exemplo prático: 
+
+Jogos digitais: diferentes personagens possuem o método atacar(), mas cada um realiza um ataque diferente. 
