@@ -1,0 +1,58 @@
+class Animal:
+
+  def __init__(self, nome):
+    self.nome = nome
+
+  def emitir_som(self):
+    pass
+
+
+class Cachorro(Animal):
+
+  def __init__(self, nome, raca):
+    super().__init__(nome)
+    # Encapsulamento: atributo privado (name mangling)
+    self.__raca = raca
+
+  # Getter para acessar o atributo privado
+  def get_raca(self):
+    return self.__raca
+
+  # Polimorfismo: sobrescrevendo o método emitir_som
+  def emitir_som(self):
+    return f"{self.nome} (da raça {self.__raca}) late: Au Au!"
+
+
+class Gato(Animal):
+
+  def __init__(self, nome, cor):
+    super().__init__(nome)
+    # Encapsulamento: atributo privado
+    self.__cor = cor
+
+  # Getter para acessar o atributo privado
+  def get_cor(self):
+    return self.__cor
+
+  # Polimorfismo: sobrescrevendo o método emitir_som
+  def emitir_som(self):
+    return f"{self.nome} (de cor {self.__cor}) mia: Miau!"
+
+
+# --- Testando os conceitos ---
+
+# Criando instâncias
+cao = Cachorro("Rex", "Labrador")
+gato = Gato("Mia", "Preto")
+
+# 1. Testando Encapsulamento
+# O atributo __raca não pode ser acessado diretamente como cao.__raca (gera erro)
+print(cao.get_raca())  # Saída: Labrador
+print(gato.get_cor())  # Saída: Preto
+
+# 2. Testando Polimorfismo
+# A mesma chamada 'emitir_som()' se comporta de forma diferente para cada objeto
+animais = [cao, gato]
+
+for animal in animais:
+  print(animal.emitir_som())
